@@ -5,12 +5,22 @@ import { LucideProvider } from 'lucide-react'
 import { useAuthContext } from './context/AuthContext';
 import { Login } from './components/Login';
 import { NavBar } from './components/NavBar';
+import { useState } from 'react';
+import { Register } from './components/Register';
+
+type PageView = 'login' | 'register'
 
 function App() {
   const { token } = useAuthContext();
+  const [pageView, setPageView] = useState<PageView>('login');
 
   if (!token) {
-    return <Login />;
+    switch (pageView) {
+      case 'login':
+        return <Login onSwitchToRegister={() => setPageView('register')}/>;
+      case 'register':
+        return <Register onSwitchToLogin={() => setPageView('login')}/>;
+    }
   }
 
   return (

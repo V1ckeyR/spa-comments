@@ -34,4 +34,5 @@ urlpatterns = [
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/logout/', TokenBlacklistView.as_view(), name='token_blacklist'),  # TODO: cron for automatic clean up with flushexpiredtokens
+    path('api/register/', views.RegisterView.as_view(), name='auth_register'),
 ]

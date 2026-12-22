@@ -175,3 +175,5 @@ if 'test' in sys.argv:
             'NAME': ':memory:',
         }
     }
+
+AUTH_USER_MODEL = 'comments.User'

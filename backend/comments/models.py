@@ -1,5 +1,6 @@
 from django.db import models
 from django.db.models import F
+from django.contrib.auth.models import AbstractUser
 
 
 class TimeModel(models.Model):
@@ -10,16 +11,9 @@ class TimeModel(models.Model):
         abstract = True
 
 
-class User(TimeModel):
-    username = models.CharField(max_length=255)
-    email = models.EmailField(unique=True)
+class User(AbstractUser, TimeModel):
     home_page = models.URLField(blank=True, null=True)
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
-
-    class Meta:
-        indexes = [
-            models.Index(fields=['username']),  # to filter by username quickly
-        ]
 
 
 class Attachment(TimeModel):

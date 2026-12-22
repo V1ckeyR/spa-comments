@@ -3,7 +3,11 @@ import { useAuthContext } from "../context/AuthContext";
 import './Login.css';
 import axios from "axios";
 
-export const Login = () => {
+interface LoginProps {
+    onSwitchToRegister: () => void;
+}
+
+export const Login = ({ onSwitchToRegister }: LoginProps) => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -33,6 +37,11 @@ export const Login = () => {
         }    
     };
 
+    const handleRegister = (e: React.MouseEvent) => {
+        e.preventDefault();
+        onSwitchToRegister();
+    };
+
     return (
         <div className="login-container">
             <form className="login-form" onSubmit={handleSubmit}>
@@ -54,7 +63,7 @@ export const Login = () => {
                 {error && <p className="error-message">{error}</p>}
                 <button type="submit" disabled={loading}>Login</button>
                 <p className="login-form-links">
-                    <a href="/register">Don't have an account?</a>
+                    <a href="/register" onClick={ handleRegister}>Don't have an account?</a>
                     <a href="/reset-password">Forgot password?</a>
                 </p>
             </form>
